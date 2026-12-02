@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mac Cleaner</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="titlebar"></div>
+
+<!-- 1. Welcome -->
+<section id="s-welcome" class="screen active" aria-label="Welcome">
+  <div class="hero">
+    <h1>Give your Mac a fresh start</h1>
+    <p class="lead">Finds caches, unused Docker images and forgotten clutter.<br>Nothing is removed until you review and confirm.</p>
+    <button id="btn-scan" class="orb" type="button" aria-label="Scan">
+      <span class="orb-ring"></span>
+      <span class="orb-label">Scan</span>
+    </button>
+    <div class="storage" id="w-storage">
+      <div class="storage-head"><span>Macintosh HD</span><span id="w-free">Checking…</span></div>
+      <div class="meter"><i id="w-used"></i></div>
+    </div>
+    <div class="chips" id="w-chips"></div>
+  </div>
+</section>
+
+<!-- 2. Scanning / Cleaning -->
+<section id="s-busy" class="screen" aria-label="Working" aria-live="polite">
+  <div class="hero">
+    <div class="ring-wrap">
+      <svg viewBox="0 0 120 120" class="ring" aria-hidden="true">
+        <circle cx="60" cy="60" r="52" class="ring-bg"/>
+        <circle cx="60" cy="60" r="52" class="ring-fg" id="ring-fg"/>
+      </svg>
+      <div class="ring-center"><div class="ring-big" id="busy-big">0 MB</div><div class="ring-small" id="busy-small">found</div></div>
+    </div>
+    <h2 id="busy-title">Scanning your Mac…</h2>
+    <p class="lead" id="busy-label">Starting</p>
+    <ul class="steps" id="busy-steps"></ul>
+  </div>
+</section>
+
+<!-- 3. Results -->
+<section id="s-results" class="screen" aria-label="Results">
+  <div class="results-head">
+    <div>
+      <div class="eyebrow">Scan complete</div>
+      <h2><span id="r-total">0 GB</span> can be cleaned</h2>
+      <p class="muted" id="r-sub">Recommended items are already selected. Click a tile to review what's inside.</p>
+    </div>
+  </div>
+  <div class="selbar" id="r-bar" aria-hidden="true"></div>
+  <div class="tiles" id="r-tiles"></div>
+  <p class="muted note" id="r-note"></p>
+  <footer class="dock">
+    <button id="btn-over" class="ghost" type="button">Start over</button>
+    <div class="dock-right">
+      <div class="dock-sel"><div class="muted small">Selected</div><div id="r-selected" class="dock-num">0 MB</div></div>
+      <button id="btn-clean" class="primary" type="button" disabled>Clean Up</button>
+    </div>
+  </footer>
+</section>
+
+<!-- 4. Done -->
+<section id="s-done" class="screen" aria-label="Done">
+  <div class="hero">
+    <div class="done-badge" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+    <h1 id="d-title">All clean</h1>
+    <p class="lead" id="d-sub"></p>
+    <div class="storage">
+      <div class="storage-head"><span>Free space</span><span id="d-free"></span></div>
+      <div class="meter"><i id="d-used"></i></div>
+    </div>
+    <ul class="report" id="d-report"></ul>
+    <div class="row-center">
+      <button id="btn-fda" class="ghost hidden" type="button">Open Full Disk Access settings</button>
+      <button id="btn-done" class="primary" type="button">Done</button>
+    </div>
+  </div>
+</section>
+
+<!-- Review drawer -->
+<div class="scrim" id="scrim" hidden></div>
+<aside class="drawer" id="drawer" aria-label="Review items" hidden>
+  <header class="drawer-head">
+    <div class="cat-icon" id="dr-icon"></div>
+    <div class="grow"><h3 id="dr-title"></h3><div class="muted small" id="dr-sub"></div></div>
+    <button class="icon-btn" id="dr-close" type="button" aria-label="Close">✕</button>
+  </header>
+  <div class="drawer-tools">
+    <button class="link" id="dr-all" type="button">Select all</button>
+    <button class="link" id="dr-none" type="button">Select none</button>
+    <button class="link" id="dr-rec" type="button">Recommended only</button>
+  </div>
+  <ul class="items" id="dr-items"></ul>
+</aside>
+
+<!-- Confirm dialog -->
+<div class="modal-wrap" id="confirm" hidden>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="cf-title">
+    <h3 id="cf-title">Clean up <span id="cf-size"></span>?</h3>
+    <ul class="cf-list" id="cf-list"></ul>
+    <p class="muted small" id="cf-warn"></p>
+    <div class="modal-actions">
+      <button class="ghost" id="cf-cancel" type="button">Cancel</button>
+      <button class="primary danger" id="cf-ok" type="button">Clean Up</button>
+    </div>
+  </div>
+</div>
+
+<script src="renderer.js"></script>
+</body>
+</html>

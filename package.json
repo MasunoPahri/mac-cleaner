@@ -1,0 +1,44 @@
+{
+  "name": "mac-cleaner",
+  "productName": "Mac Cleaner",
+  "version": "1.0.0",
+  "description": "A small, open-source Mac cleaner: scan, review, clean. Caches, unused Docker images and forgotten clutter.",
+  "main": "main.js",
+  "license": "MIT",
+  "author": "MasunoPahri",
+  "private": true,
+  "scripts": {
+    "start": "electron .",
+    "test": "node --test test/*.test.js",
+    "dist": "electron-builder --mac",
+    "dist:unsigned": "CSC_IDENTITY_AUTO_DISCOVERY=false electron-builder --mac"
+  },
+  "devDependencies": {
+    "electron": "^45.5.0",
+    "electron-builder": "^26.18.0"
+  },
+  "build": {
+    "appId": "io.github.masunopahri.maccleaner",
+    "productName": "Mac Cleaner",
+    "files": [
+      "main.js",
+      "preload.js",
+      "lib/**",
+      "src/**",
+      "LICENSE"
+    ],
+    "mac": {
+      "category": "public.app-category.utilities",
+      "target": [
+        { "target": "dmg", "arch": ["arm64", "x64"] }
+      ],
+      "hardenedRuntime": true,
+      "gatekeeperAssess": false,
+      "entitlements": "build/entitlements.mac.plist",
+      "entitlementsInherit": "build/entitlements.mac.plist"
+    },
+    "dmg": {
+      "title": "Mac Cleaner"
+    }
+  }
+}
